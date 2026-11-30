@@ -10,7 +10,6 @@ import {
 import { capabilities, stackGroups } from '@/data/skills';
 import { education } from '@/data/education';
 import { experience } from '@/data/experience';
-import { metrics } from '@/data/metrics';
 import { USER } from '@/data/user';
 
 import { ContactDialog } from './contact-dialog';
@@ -27,7 +26,7 @@ export function AboutSection() {
       <PanelContent className='grid gap-6 lg:grid-cols-[1.1fr_0.9fr]'>
         <div className='text-muted-text space-y-4 text-sm leading-7'>
           <p>
-            I am a Nairobi-based Product Designer and Full-Stack Product Builder
+            I am a Nairobi-based Product Designer and Frontend Engineer
             with 8+ years of experience creating digital products. My strongest
             work sits at the intersection of product definition, user-centric
             UI/UX, interface systems, React/Next.js implementation, and
@@ -109,11 +108,7 @@ export function ExperienceSection() {
   return (
     <Panel id='experience'>
       <PanelHeader>
-        <SectionKicker>Experience</SectionKicker>
-        <PanelTitle>
-          Current PixeSci leadership, backed by detailed Ticet EDU zero-to-one
-          delivery proof.
-        </PanelTitle>
+        <PanelTitle>Roles and outcomes</PanelTitle>
       </PanelHeader>
       <PanelContent className='space-y-4'>
         {experience.map(company => (
@@ -138,67 +133,37 @@ export function ExperienceSection() {
                   Website
                 </a>
               </div>
-              {company.note && (
-                <p className='mt-3 rounded-md border border-amber-300/50 bg-amber-100/50 p-3 text-xs leading-5 text-amber-950 dark:bg-amber-300/10 dark:text-amber-100'>
-                  {company.note}
-                </p>
-              )}
             </div>
             <div className='divide-line divide-y'>
               {company.roles.map(role => (
-                <details key={role.title} className='group'>
-                  <summary className='cursor-pointer list-none p-4'>
-                    <div className='flex items-start justify-between gap-3'>
-                      <div className='min-w-0'>
-                        <div className='flex flex-wrap items-center gap-2'>
-                          <h4 className='font-semibold'>{role.title}</h4>
-                          <span className='text-muted-text font-mono text-xs'>
-                            {role.duration}
-                          </span>
-                        </div>
-                        <p className='text-muted-text mt-2 text-sm leading-6'>
-                          {role.summary}
-                        </p>
-                      </div>
-                      <span
-                        className='border-line bg-background text-muted-text grid size-8 shrink-0 place-items-center rounded-md border font-mono text-sm font-semibold group-open:hidden'
-                        aria-hidden='true'
-                      >
-                        +
-                      </span>
-                      <span
-                        className='border-line bg-background text-muted-text hidden size-8 shrink-0 place-items-center rounded-md border font-mono text-sm font-semibold group-open:grid'
-                        aria-hidden='true'
-                      >
-                        -
-                      </span>
-                    </div>
-                  </summary>
-                  <div className='grid gap-4 px-4 pb-4 md:grid-cols-2'>
-                    <div>
-                      <h5 className='text-muted-text font-mono text-xs uppercase'>
-                        Responsibilities
-                      </h5>
-                      <ul className='text-muted-text mt-2 space-y-2 text-sm leading-6'>
-                        {role.responsibilities.map(item => (
-                          <li key={item}>- {item}</li>
-                        ))}
-                      </ul>
-                    </div>
-                    <div>
-                      <h5 className='text-muted-text font-mono text-xs uppercase'>
-                        Achievements
-                      </h5>
-                      <ul className='text-muted-text mt-2 space-y-2 text-sm leading-6'>
-                        {role.achievements.map(item => (
-                          <li key={item}>- {item}</li>
-                        ))}
-                      </ul>
-                    </div>
+                <section key={role.title} className='space-y-4 p-4 sm:p-6'>
+                  <div>
+                    <h4 className='text-lg font-semibold'>{role.title}</h4>
+                    <p className='text-muted-text mt-1 text-sm'>{role.duration}</p>
                   </div>
-                </details>
+                  <p className='max-w-3xl leading-7'>{role.summary}</p>
+                  <div>
+                    <h5 className='mb-2 font-semibold'>Results</h5>
+                    <ul className='text-muted-text list-disc space-y-2 pl-5 leading-7'>
+                      {role.achievements.map(item => <li key={item}>{item}</li>)}
+                    </ul>
+                  </div>
+                  <details className='border-line rounded-md border px-4 py-3'>
+                    <summary className='cursor-pointer font-medium'>Work I owned</summary>
+                    <ul className='text-muted-text mt-3 list-disc space-y-2 pl-5 leading-7'>
+                      {role.responsibilities.map(item => <li key={item}>{item}</li>)}
+                    </ul>
+                  </details>
+                </section>
               ))}
             </div>
+            {company.caseStudies && (
+              <div className='border-line flex flex-wrap gap-2 border-t p-4 sm:p-6'>
+                {company.caseStudies.map(link => (
+                  <ButtonLink key={link.href} href={link.href}>{link.label}</ButtonLink>
+                ))}
+              </div>
+            )}
           </article>
         ))}
       </PanelContent>
@@ -210,18 +175,17 @@ export function TechStackSection() {
   return (
     <Panel id='stack'>
       <PanelHeader>
-        <SectionKicker>Stack</SectionKicker>
-        <PanelTitle>My tech stack.</PanelTitle>
+        <PanelTitle>Skills</PanelTitle>
       </PanelHeader>
-      <PanelContent className='space-y-4'>
+      <PanelContent className='grid gap-6 md:grid-cols-2'>
         {stackGroups.map(group => (
-          <div key={group.title}>
-            <h3 className='text-muted-text mb-2 font-mono text-xs uppercase'>
+          <div key={group.title} className='min-w-0'>
+            <h3 className='mb-2 font-semibold'>
               {group.title}
             </h3>
             <div className='flex flex-wrap gap-2'>
               {group.items.map(item => (
-                <Badge key={item}>{item}</Badge>
+                <Badge key={item} className='h-auto max-w-full justify-start whitespace-normal'>{item}</Badge>
               ))}
             </div>
           </div>
@@ -279,7 +243,7 @@ export function ContactSection() {
       </PanelHeader>
       <PanelContent className='space-y-5'>
         <p className='text-muted-text max-w-2xl text-sm leading-7'>
-          I am available for full-time and contract work with startups, product
+          I am available with two weeks’ notice for full-time and contract work with startups, product
           teams, and organizations that need practical product design, UX
           documentation, and frontend implementation support.
         </p>

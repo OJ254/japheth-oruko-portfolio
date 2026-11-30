@@ -5,7 +5,6 @@ import type { ComponentType, CSSProperties, SVGProps } from 'react';
 import Image from 'next/image';
 
 import japhethOruko from '@/assets/images/japheth-oruko.png';
-import { Badge } from '@/components/ui/badge';
 import { ButtonLink } from '@/components/ui/button';
 import { CopyButton } from '@/components/ui/copy-button';
 import { Panel, PanelContent } from '@/components/ui/panel';
@@ -45,11 +44,10 @@ import {
   WebStorm,
 } from '@/components/ui/dataDisplay/icons/logos';
 import { socialLinks } from '@/data/social-links';
+import { metrics } from '@/data/metrics';
 import { USER } from '@/data/user';
 
-import { ContactDialog } from './contact-dialog';
 import { LocalTime } from './local-time';
-import { RoleFlip } from './role-flip';
 
 type LogoIcon = ComponentType<SVGProps<SVGSVGElement>>;
 
@@ -398,22 +396,6 @@ function ProfileCoverLogoOrbit() {
 }
 
 export function ProfileHeader() {
-  const proofChips = [
-    'PixeSci',
-    'Product Designer',
-    'Frontend Developer',
-    'Full-Stack Builder',
-    'Project Manager',
-    'React.js',
-    'Next.js',
-    'Claude',
-    'Codex',
-    'MUI',
-    'DaisyUI',
-    'shadcn/ui',
-    'Tailwind CSS',
-  ];
-
   return (
     <Panel className='overflow-hidden'>
       <div
@@ -456,30 +438,16 @@ export function ProfileHeader() {
                 {USER.displayName}
               </h1>
             </div>
-            <RoleFlip roles={USER.roles} />
-            <p className='text-muted-text max-w-2xl text-lg leading-8'>
+            <p className='text-xl font-semibold'>{USER.primaryTitle}</p>
+            <p className='text-muted-text max-w-2xl text-base leading-7'>
               {USER.hero}
-            </p>
-            <p className='text-muted-text max-w-2xl text-sm leading-7'>
-              I help founders and product teams turn rough ideas into clear,
-              buildable digital products: user-centered flows, polished
-              interfaces, design systems, user stories, production-ready
-              React/Next.js experiences, and practical backend workflows.
             </p>
           </div>
 
+          <p className='text-sm font-medium'>Open to full-time product design and frontend roles</p>
           <div className='flex flex-wrap gap-2'>
-            <ButtonLink
-              variant='primary'
-              href={USER.calendly}
-              target='_blank'
-              rel='noreferrer'
-            >
-              Book a call
-            </ButtonLink>
-            <ContactDialog />
-            <ButtonLink href='/work' variant='secondary'>
-              View sample work
+            <ButtonLink href='#selected-work' variant='primary'>
+              View selected work
             </ButtonLink>
             <ButtonLink
               href={USER.resume}
@@ -487,17 +455,22 @@ export function ProfileHeader() {
               rel='noreferrer'
               download
             >
-              Download resume
+              Download résumé
             </ButtonLink>
-          </div>
-
-          <div className='flex flex-wrap gap-2'>
-            {proofChips.map(chip => (
-              <Badge key={chip}>{chip}</Badge>
-            ))}
+            <ButtonLink href={`mailto:${USER.email}`} variant='secondary'>
+              Email Japheth
+            </ButtonLink>
           </div>
         </div>
       </div>
+      <dl className='divide-line grid divide-y sm:grid-cols-3 sm:divide-x sm:divide-y-0'>
+        {metrics.map(({ value, label }) => (
+          <div key={value} className='flex flex-col gap-1 px-4 py-3 sm:p-5'>
+            <dt className='text-muted-text text-sm'>{label}</dt>
+            <dd className='order-first text-lg font-semibold tracking-tight'>{value}</dd>
+          </div>
+        ))}
+      </dl>
     </Panel>
   );
 }

@@ -33,7 +33,7 @@ const projectEntries = [
   {
     id: 'rwt-motors',
     legacyId: 18,
-    title: 'RWT Motors',
+    title: 'Dabi AutoHub',
     category: 'fullstack-development',
     featured: true,
     priority: 1,
@@ -44,7 +44,7 @@ const projectEntries = [
       'Backend Developer',
     ],
     organization: 'Self-built product',
-    period: 'Current',
+    period: 'Deployed · Awaiting public launch',
     tools: [
       'Next.js',
       'React.js',
@@ -68,18 +68,22 @@ const projectEntries = [
       'Product reasoning and documentation',
     ],
     summary:
-      'A self-built vehicle marketplace concept for Kenya, designed and built end-to-end to explore how trust, verification, and reputation can be made legible in an interface, from first discovery through booking and dispute resolution.',
+      'A self-built vehicle marketplace for Kenya, designed and built end-to-end to explore how trust, verification, and reputation can be made legible in an interface, from first discovery through booking and dispute resolution.',
     context:
-      "Kenya's vehicle rental and resale market still runs mostly on personal trust: word of mouth, WhatsApp threads, and no reliable way to tell whether a car, a driver, or a mechanic is what they claim to be before money changes hands. RWT Motors is my response to that gap, designed and built solo as a personal product.",
+      "Kenya's vehicle rental and resale market still runs mostly on personal trust: word of mouth, WhatsApp threads, and no reliable way to tell whether a car, a driver, or a mechanic is what they claim to be before money changes hands. Dabi AutoHub is my response to that gap, designed and built solo as a personal product.",
     problem:
       'The hard design problem was never inventory, it was legibility: how do you show a stranger that a vehicle, a driver, or a mechanic can be trusted, using an interface people can read in seconds, without burying them in badges, disclaimers, and fine print?',
     approach:
       "I designed the interaction model before touching UI: separating what a vehicle is from what's being offered on it, so one listing could support both rental and resale without the data drifting apart. From there I designed role-aware dashboards, verification and review surfaces, and a component system that makes trust visible at a glance, then built the frontend in React, TypeScript, and Tailwind CSS with shadcn-style primitives, on a full-stack Next.js codebase with Redux Toolkit and RTK Query handling state and data flow.",
     outcome:
       "The result is a working product that treats trust as a first-class design problem rather than a policy footnote, with verification, reputation, and reviews built into the interface itself. It's the clearest example in my portfolio of carrying a product from an ambiguous, real-world problem through interaction design to a production-grade frontend and backend implementation.",
-    note: 'Current personal project, still pre-release, so this case study stays intentionally high-level.',
-    links: [],
-    images: imageSet(18, 'RWT Motors', 1, 10, 'png'),
+    note: 'Complete and deployed, awaiting public launch. Screenshots show an earlier build.',
+    links: [{ label: 'Dabi AutoHub website', href: 'https://dabiautohub.com/' }],
+    images: [
+      { src: '/assets/images/projects/id18/9.png', alt: 'Vehicle listing with photos and rental details' },
+      { src: '/assets/images/projects/id18/3.png', alt: 'Vehicle discovery dashboard with search and recommendations' },
+      { src: '/assets/images/projects/id18/10.png', alt: 'Vehicle browsing by make, body type, and location' },
+    ],
   },
   {
     id: 'pixesci-website',
@@ -124,7 +128,7 @@ const projectEntries = [
     approach:
       "I designed the marketing narrative and page system first — product storytelling, visual language, and a page structure built to make a complex product legible to a non-technical buyer. Then I extended the same design system into the authenticated portal, designing account setup, license visibility, and seat-administration flows, and built both surfaces end-to-end in Next.js, TypeScript, Tailwind CSS, and Redux Toolkit, with Drizzle ORM and libSQL backing the portal's data layer.",
     outcome:
-      'The result reads as one coherent product across two very different jobs — a marketing site that sells the idea and a portal that operationalizes it — without exposing sensitive operational detail in the public experience.',
+      'Within three months, organic search traffic increased by 35% and demo requests by 25%. The licensing portal also supported invitations, seat activation, and customer account administration.',
     links: [{ label: 'PixeSci', href: 'https://pixesci.com/' }],
     images: imageSet(15, 'PixeSci Website and Portal', 1, 5, 'png'),
   },
@@ -166,7 +170,7 @@ const projectEntries = [
     approach:
       'I mapped the core user journeys end to end, then redesigned the interaction model around a clear hierarchy: workflow context always visible, review and artifact surfaces separated from history and audit trails, and assistant-driven actions made legible rather than opaque. I translated that into a component system and a desktop-oriented frontend built in Next.js, React, TypeScript, Tailwind CSS, and Redux Toolkit, using shadcn-style and Radix primitives.',
     outcome:
-      "The redesign gave the product a hierarchy it didn't have before — a clearer review flow, reusable components instead of one-off screens, and an interface built to scale as more workflow types get added instead of accumulating special cases.",
+      'A key review workflow took 40% fewer steps in usability walkthroughs covering 12 user personas.',
     links: [{ label: 'PixeSci', href: 'https://pixesci.com/' }],
     images: imageSet(16, 'PixeSci Application Experience', 1, 2, 'png'),
   },
@@ -202,7 +206,7 @@ const projectEntries = [
     approach:
       'I built the design system as the connective layer: typography, color, spacing, and component states defined once in Figma, then used to design every surface, from wireframes and user flows through high-fidelity screens and interactive prototypes. Every component ships with its interaction states and documentation so engineering can implement directly from Figma with minimal back-and-forth.',
     outcome:
-      "The system now underwrites every PixeSci surface I design — it's what let the website and application redesigns ship as one coherent product instead of two.",
+      'The frontend system grew to 60+ reusable React components and 150+ tokens. New-screen design time dropped by 50%, and design QA identified 60% fewer UI inconsistencies.',
     links: [{ label: 'PixeSci', href: 'https://pixesci.com/' }],
     images: imageSet(
       17,
@@ -237,7 +241,7 @@ const projectEntries = [
     approach:
       'I built a modular Figma component library from the ground up: typography and color rules, spacing conventions, and every component documented across its interaction states, then packaged as handoff-ready assets so engineering could implement without guessing at intent.',
     outcome:
-      'The system became the shared reference for every Ticet EDU surface that followed, including the LXP frontend I later built myself — proof the components held up under real implementation, not just in Figma.',
+      'The system supported more than 400 high-fidelity web and mobile screens with 80+ reusable components. Design-to-development handoff time fell by 40%.',
     links: [],
     images: imageSet(2, 'Ticet EDU Design System'),
   },
@@ -275,9 +279,9 @@ const projectEntries = [
     approach:
       'I translated the design system into a real component library, wired it to Redux Toolkit for predictable state management, and integrated it against the backend APIs for courses, users, and learning resources — keeping components close enough to the original Figma system that new screens could be assembled rather than rebuilt.',
     outcome:
-      'The frontend held up as the MVP grew: new course and dashboard features composed from existing components instead of forcing rewrites, which is the real test of whether a design system survives contact with a real application.',
+      'Reusable components supported new course and dashboard features. The design and frontend delivery workflow contributed to a 30% reduction in development cycle time.',
     links: [{ label: 'Project', href: 'https://ticetedu.com/' }],
-    images: imageSet(3, 'Ticet EDU LXP Frontend'),
+    images: imageSet(3, 'Ticet EDU LXP Frontend', 6),
   },
   {
     id: 'ticet-edu-lxp-ui-ux',
@@ -347,7 +351,7 @@ const projectEntries = [
     tools: [
       'Next.js',
       'TypeScript',
-      'Material UI',
+      'Radix UI',
       'Tailwind CSS',
       'HTML',
       'CSS',
@@ -359,7 +363,7 @@ const projectEntries = [
       'Reusable components',
     ],
     summary:
-      'A modern institutional website built with Next.js, TypeScript, Material UI, Tailwind CSS, HTML, and CSS, focused on responsive layouts, accessible navigation, performance, and professional brand presentation.',
+      'A responsive Next.js website for the Lake Victoria Basin International Conference and Exhibition, with dedicated pages for the programme, speakers, tracks, and venue.',
     context:
       'The website needed to translate an institutional identity into a clear, responsive digital presence.',
     problem:
@@ -367,12 +371,12 @@ const projectEntries = [
     approach:
       "I built the frontend from structured, reusable layout components rather than one-off pages, keeping the implementation aligned with the institution's brand direction while making each section easy to extend as new content was added.",
     outcome:
-      'The site shipped as a fast, accessible, brand-consistent presence — a straightforward brief executed cleanly, which is its own kind of discipline.',
+      'The site gives attendees one place to find conference details and gives the organisation dedicated pages for its work and participation opportunities.',
     links: [
       { label: 'Website', href: 'https://www.lvbice.com/' },
       { label: 'GitHub', href: 'https://github.com/OJ254/lvbice-website' },
     ],
-    images: imageSet(10, 'LVBICE Website'),
+    images: imageSet(10, 'LVBICE Website', 1, 10, 'png'),
   },
   {
     id: 'hospital-management-system-ui-ux',
@@ -477,7 +481,7 @@ const projectEntries = [
     outcome:
       "It shipped as a clean, credible front door for the brand — proof that the right tool for a marketing site isn't always the biggest one.",
     links: [
-      { label: 'Website', href: 'https://ticet-edu-website.vercel.app/' },
+      { label: 'Website', href: 'https://ticet-edu-website-sigma.vercel.app/' },
       { label: 'GitHub', href: 'https://github.com/OJ254/ticet-edu-website' },
     ],
     images: imageSet(5, 'Ticet EDU Website'),
@@ -673,6 +677,65 @@ const projectEntries = [
       },
     ],
     images: imageSet(14, 'World Federation for Animals Website UI/UX'),
+  },
+  {
+    id: "pixesci-contractors-portal",
+    legacyId: 19,
+    title: "PixeSci Contractors Portal",
+    category: "fullstack-development",
+    priority: 4,
+    role: ["Product Designer and Full-Stack Developer"],
+    organization: "PixeSci",
+    tools: ['Next.js', 'React.js', 'TypeScript', 'Tailwind CSS', 'shadcn/ui'],
+    skills: ["Workflow UX", "Full-stack development"],
+    summary: "Designed and built testing requests, invitations, and collaboration workflows for laboratories and their clients.",
+    approach: "Built a request lifecycle spanning submission, review, queries, and acceptance into projects. Added client and supplier invitations and made connection state visible to users.",
+    links: [],
+    images: [
+      { src: '/assets/images/projects/id19/1.png', alt: "Contractors Portal sign-in in dark mode" },
+      { src: '/assets/images/projects/id19/2.png', alt: "Contractors Portal sign-in in the blue theme" },
+      { src: '/assets/images/projects/id19/3.png', alt: "Contractors Portal sign-in in light mode" },
+    ],
+  },
+  {
+    id: "chacodev-website",
+    legacyId: 20,
+    title: "CHACODEV Website",
+    category: "frontend-development",
+    priority: 10,
+    role: ["Website Designer and Developer"],
+    organization: "CHACODEV",
+    tools: ['Next.js', 'React.js', 'TypeScript', 'Tailwind CSS', 'shadcn/ui'],
+    skills: ["Information architecture", "Responsive development"],
+    summary: "A public website for the Centre for Humanitarian Affairs and Community Development.",
+    approach: "Built responsive Next.js pages for the organisation’s activities, impact, and ways to get involved, with a validated contact form.",
+    links: [{"label": "Visit website", "href": "https://www.chacodev.com/"}],
+    images: [
+      { src: '/assets/images/projects/id20/1.png', alt: "CHACODEV homepage in light mode" },
+      { src: '/assets/images/projects/id20/2.png', alt: "CHACODEV homepage in dark mode" },
+      { src: '/assets/images/projects/id20/3.png', alt: "CHACODEV involvement call to action and footer" },
+      { src: '/assets/images/projects/id20/4.png', alt: "CHACODEV impact page featuring LVBICE" },
+      { src: '/assets/images/projects/id20/5.png', alt: "CHACODEV about page" },
+    ],
+  },
+  {
+    id: "axenica-proposed-website",
+    legacyId: 21,
+    title: "Axenica Proposed Website",
+    category: "frontend-development",
+    priority: 11,
+    role: ["Website Designer and Developer"],
+    organization: "Axenica Bioscience",
+    tools: ['Next.js', 'React.js', 'TypeScript', 'Tailwind CSS', 'shadcn/ui'],
+    skills: ["Information architecture", "Responsive development"],
+    summary: "A proposed public website that presents Axenica Bioscience’s product information and gives prospective customers a clear path to request a quote.",
+    approach: "Structured the proposal around product discovery, science and partnership pages, and a dedicated quote request flow.",
+    links: [{"label": "View proposed website", "href": "https://axenica-bio-website.vercel.app/"}],
+    images: [
+      { src: '/assets/images/projects/id21/1.png', alt: "Axenica proposed homepage" },
+      { src: '/assets/images/projects/id21/2.png', alt: "Axenica science and product information page" },
+      { src: '/assets/images/projects/id21/3.png', alt: "Axenica quote request form" },
+    ],
   },
 ] satisfies Project[];
 

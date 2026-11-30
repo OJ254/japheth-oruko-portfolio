@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useMemo, useState } from 'react';
 
 import { Panel, PanelContent } from '@/components/ui/panel';
@@ -10,7 +11,6 @@ import {
 } from '@/components/ui/tooltip';
 import { USER } from '@/data/user';
 import { cn } from '@/lib/utils';
-import { metrics } from '@/data/metrics';
 
 type Activity = {
   date: string;
@@ -41,6 +41,13 @@ const MONTHS = [
   'Dec',
 ];
 const SKELETON_END_DATE = '2026-12-31';
+
+const achievements = [
+  { id: 'pull-shark', name: 'Pull Shark (Silver)', count: 3, countClass: 'bg-zinc-200' },
+  { id: 'pair-extraordinaire', name: 'Pair Extraordinaire (Bronze)', count: 2, countClass: 'bg-orange-200' },
+  { id: 'quickdraw', name: 'Quickdraw' },
+  { id: 'yolo', name: 'YOLO' },
+] as const;
 
 export function GitHubActivity() {
   const [activity, setActivity] = useState<Activity[]>([]);
@@ -144,27 +151,28 @@ export function GitHubActivity() {
               />
             )}
           </div>
-        </PanelContent>
-        <PanelContent>
-          <p className='text-muted-text font-mono text-xs uppercase'>
-            Contributions
-          </p>
-          <h2 className='mt-2 text-2xl font-semibold text-balance'>
-            Contributions to previous projects.
-          </h2>
-          <div className='grid gap-3 pt-4 sm:grid-cols-2 lg:grid-cols-4'>
-            {metrics.map(metric => (
-              <div
-                key={metric.label}
-                className='border-line bg-surface rounded-md border p-4'
-              >
-                <div className='text-3xl font-semibold'>{metric.value}</div>
-                <p className='text-muted-text mt-2 text-sm leading-6'>
-                  {metric.label}
-                </p>
-              </div>
+          <ul aria-label='GitHub achievements' className='flex flex-wrap items-center gap-3'>
+            {achievements.map(achievement => (
+              <li key={achievement.id} className='relative'>
+                <Image
+                  src={`/assets/images/github-achievements/${achievement.id}.png`}
+                  alt={achievement.name}
+                  width={64}
+                  height={64}
+                />
+                {'count' in achievement && (
+                  <span
+                    className={cn(
+                      'absolute right-0 bottom-0 rounded-full px-1.5 text-xs font-semibold leading-5 text-zinc-950',
+                      achievement.countClass
+                    )}
+                  >
+                    x{achievement.count}
+                  </span>
+                )}
+              </li>
             ))}
-          </div>
+          </ul>
         </PanelContent>
       </Panel>
     </div>

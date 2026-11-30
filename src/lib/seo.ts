@@ -8,16 +8,16 @@ export const SITE_URL = (
 ).replace(/\/$/, '');
 
 export const SITE_NAME = 'Japheth Oruko Portfolio';
-export const SITE_LAST_MODIFIED = '2026-07-12';
+export const SITE_LAST_MODIFIED = '2026-11-30';
 
 export const defaultSeoDescription =
-  'Portfolio of Japheth Oruko, a Nairobi-based Product Designer, Product Manager, Full-Stack Product Builder, and AI-assisted product builder helping teams design, document, and ship user-centered digital products with React, Next.js, Claude, and Codex.';
+  'Japheth Oruko is a Nairobi-based product designer and frontend engineer. Explore design systems, complex product workflows, and shipped React and Next.js work from PixeSci and Ticet EDU.';
 
 export const routes = [
   {
     path: '/',
     title:
-      'Japheth Oruko | Product Designer, Product Manager, Full-Stack Product Builder & AI-assisted Product Builder',
+      'Japheth Oruko | Product Designer & Frontend Engineer',
     description: defaultSeoDescription,
     priority: 1,
   },
@@ -123,7 +123,7 @@ export function personJsonLd() {
       'Product Designer',
       'Product Manager',
       'Frontend Developer',
-      'Full-Stack Product Builder',
+      'Frontend Engineer',
       USER.currentRole,
     ],
     description: USER.shortBio,

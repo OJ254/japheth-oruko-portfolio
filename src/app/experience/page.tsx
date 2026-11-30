@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
 
 import { PageIntro } from '@/components/portfolio/page-intro';
-import { ProductProcessSection } from '@/components/portfolio/product-process';
-import { ExperienceSection } from '@/components/portfolio/sections';
+import { ExperienceSection, TechStackSection } from '@/components/portfolio/sections';
+import { ButtonLink } from '@/components/ui/button';
+import { USER } from '@/data/user';
 import { JsonLd } from '@/components/seo/json-ld';
 import { breadcrumbJsonLd, createPageMetadata } from '@/lib/seo';
 
@@ -25,13 +26,17 @@ export default function ExperiencePage() {
       <div className="mx-auto max-w-5xl px-2 *:scroll-mt-20">
         <PageIntro
           kicker="Experience"
-          title="Current product/design/full-stack leadership with zero-to-one delivery depth."
-          body="A focused view of my roles, responsibilities, and proof points, including current PixeSci website and portal, application, design-system, frontend, and backend workflow work."
+          title="Product design and frontend experience"
+          body="I design and build products across research, design systems, and production React and Next.js. I’m open to full-time product design and frontend roles."
         />
+        <div className="border-line flex flex-wrap gap-2 border-x p-4 sm:px-6">
+          <ButtonLink variant="primary" href={`mailto:${USER.email}`}>Email Japheth</ButtonLink>
+          <ButtonLink href={USER.resume} download>Download résumé</ButtonLink>
+        </div>
         <Separator />
         <ExperienceSection />
         <Separator />
-        <ProductProcessSection />
+        <TechStackSection />
       </div>
     </>
   );

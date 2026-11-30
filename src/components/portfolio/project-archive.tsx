@@ -52,9 +52,9 @@ export function ProjectArchive({ projects }: { projects: Project[] }) {
         ))}
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {visibleProjects.map(project => (
-          <div key={project.id} id={`project-${project.id}`}>
+          <div key={project.id} id={`project-${project.id}`} className="scroll-mt-24">
             <ProjectCard project={project} onSelect={() => setSelected(project)} />
           </div>
         ))}
