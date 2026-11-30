@@ -114,7 +114,7 @@ export function ProjectCard({
             src={image.src}
             alt={image.alt}
             fill
-            sizes='(min-width: 768px) 50vw, 100vw'
+            sizes='(min-width: 1024px) 320px, (min-width: 768px) 50vw, 100vw'
             className='object-cover object-left-top'
           />
         )}

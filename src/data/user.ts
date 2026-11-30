@@ -3,18 +3,16 @@ export const USER = {
   lastName: 'Oruko',
   displayName: 'Japheth Oruko',
   username: 'OJ254',
-  primaryTitle:
-    'Lead Product Designer, Full-Stack Product Builder, & AI-assisted Product Builder',
+  primaryTitle: 'Product Designer & Frontend Engineer',
   shortBio:
-    'I help teams turn early product ideas into usable, scalable digital experiences across user-centric UI/UX, product thinking, design systems, documentation, React/Next.js implementation, and practical backend workflows.',
-  hero: 'Product Designer and Full-Stack Product Builder helping teams move from ambiguous ideas to user-centered, scalable digital products.',
+    'Nairobi-based product designer and frontend engineer with 8+ years of experience across product discovery, design systems, and React and Next.js delivery.',
+  hero: "Product Designer and Frontend Engineer with 8+ years of experience taking digital products from user research to shipped React/Next.js code. Led the zero-to-one design and frontend build of Ticet EDU's learning platform across web and native iOS/Android, reaching 25,000+ registered learners, and cut design-to-development handoff time by 40% with a reusable design system. Now leads product design and frontend at PixeSci, where a redesign of its quality-management application reduced core review steps by 40% and the public website, licensing portal and contractors portal were built full stack in Next.js; brings product management and AI-assisted design-to-code to every team.",
   currentCompany: 'PixeSci',
   currentCompanyWebsite: 'https://pixesci.com/',
   currentCompanyApplication: 'https://pixesci.com/',
-  currentRole:
-    'Lead Product Designer, Frontend Developer, and Full-Stack Portal Developer',
+  currentRole: 'Lead Product Designer & Frontend Developer',
   currentRoleNote:
-    'Current work spans the PixeSci website, organization portal, application redesign, design system, frontend direction, backend workflows, and AI-assisted design-to-code delivery.',
+    'I lead design and frontend development for the quality-management application and have built the public website, customer licensing portal, and Contractors Portal.',
   location: 'Nairobi, Kenya',
   email: 'orukojapheth@gmail.com',
   phone: '+254 758 750674',
@@ -25,7 +23,7 @@ export const USER = {
   spotify: 'https://open.spotify.com/user/vdfj74s06581jrp8n5rr3ic2k',
   resume: '/documents/japheth-oruko_resume.pdf',
   languages: ['English fluent', 'Swahili native'],
-  availability: 'Full-time and contract available',
+  availability: 'Open to full-time and contract roles',
   timeZone: 'Africa/Nairobi',
   keywords: [
     'Japheth Oruko',

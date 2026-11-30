@@ -3,7 +3,7 @@ import { ImageResponse } from 'next/og';
 import { USER } from '@/data/user';
 
 export const alt =
-  'Japheth Oruko portfolio - Product Designer, Product Manager, Full-Stack Product Builder, and AI-assisted product builder';
+  'Japheth Oruko | Product Designer & Frontend Engineer';
 export const contentType = 'image/png';
 export const size = {
   width: 1200,
@@ -67,8 +67,7 @@ export default function Image() {
               letterSpacing: 0,
             }}
           >
-            Product design, product management, and full-stack implementation
-            for buildable digital products.
+            Product Designer & Frontend Engineer
           </div>
           <div
             style={{
@@ -78,7 +77,7 @@ export default function Image() {
               lineHeight: 1.35,
             }}
           >
-            Lead Product Designer and Full-Stack Product Builder at PixeSci.
+            Lead Product Designer and Frontend Developer at PixeSci.
             React, Next.js, design systems, portal workflows, Claude, and Codex.
           </div>
         </div>

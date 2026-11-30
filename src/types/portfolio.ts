@@ -50,6 +50,7 @@ export type ExperienceCompany = {
   type: string;
   website: string;
   status: 'current' | 'previous';
+  caseStudies?: LinkItem[];
   note?: string;
   roles: ExperienceRole[];
 };

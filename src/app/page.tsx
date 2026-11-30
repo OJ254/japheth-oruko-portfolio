@@ -1,15 +1,13 @@
+import { GitHubActivity } from '@/components/portfolio/github-activity';
 import { Overview, ProfileHeader } from '@/components/portfolio/profile';
-import { ProductProcessSection } from '@/components/portfolio/product-process';
-import { ProjectArchiveSection } from '@/components/portfolio/projects';
+import { SelectedWorkSection } from '@/components/portfolio/projects';
 import {
   AboutSection,
   CapabilitiesSection,
   ContactSection,
   EducationSection,
-  ExperienceSection,
   TechStackSection,
 } from '@/components/portfolio/sections';
-import { GitHubActivity } from '@/components/portfolio/github-activity';
 import { JsonLd } from '@/components/seo/json-ld';
 import { profilePageJsonLd, websiteJsonLd } from '@/lib/seo';
 
@@ -20,6 +18,8 @@ export default function Home() {
       <JsonLd data={websiteJsonLd()} />
       <div className='mx-auto max-w-5xl px-2 *:scroll-mt-20'>
         <ProfileHeader />
+        <Separator />
+        <SelectedWorkSection />
         <Separator />
         <Overview />
         <Separator />
